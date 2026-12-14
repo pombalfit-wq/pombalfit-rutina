@@ -47,11 +47,11 @@ export function buildLeadPayload(
     }
   })
 
-  // Nueva pregunta: situación actual con PombalFit
-  const situacionPombalfit =
+  // Buscar las respuestas por su identificador.
+  const getAnswer = (questionId: string): string | null =>
     detailed.find(
-      (item) => item.questionId === 'situacionPombalfit',
-    )?.answer ?? ''
+      (item) => item.questionId === questionId,
+    )?.answer || null
 
   return {
     quizId: config.id,
@@ -60,19 +60,20 @@ export function buildLeadPayload(
     email: contact.email.trim().toLowerCase(),
     whatsapp: normalizePhone(contact.whatsapp.trim()),
 
-    answer_1: detailed[0]?.answer || null,
-    answer_2: detailed[1]?.answer || null,
-    answer_3: detailed[2]?.answer || null,
-    answer_4: detailed[3]?.answer || null,
-    answer_5: detailed[4]?.answer || null,
-    answer_6: detailed[5]?.answer || null,
-    answer_7: detailed[6]?.answer || null,
-    answer_8: detailed[7]?.answer || null,
-    answer_9: detailed[8]?.answer || null,
-    answer_10: detailed[9]?.answer || null,
+    // Mantener la estructura original de RUTINA.
+    answer_1: getAnswer('edad'),
+    answer_2: getAnswer('objetivo'),
+    answer_3: getAnswer('entrenamientoActual'),
+    answer_4: getAnswer('experiencia'),
+    answer_5: getAnswer('dificultad'),
+    answer_6: getAnswer('lugar'),
+    answer_7: getAnswer('material'),
+    answer_8: getAnswer('tiempo'),
+    answer_9: getAnswer('etapa'),
+    answer_10: getAnswer('tipoAyuda'),
 
-    // Nueva respuesta para Google Sheets (columna AA)
-    situacionPombalfit,
+    // Situación actual con PombalFit (columna AA).
+    situacionPombalfit: getAnswer('situacionPombalfit') ?? '',
 
     answers: detailed,
 
@@ -100,3 +101,4 @@ export async function submitLead(payload: LeadPayload) {
     throw new Error('No se pudo enviar el formulario')
   }
 }
+
