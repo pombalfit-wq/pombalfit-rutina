@@ -9,7 +9,7 @@ export const rutinaQuiz: QuizConfig = {
     title: 'Rutina PombalFit',
     headline: '¿Quieres empezar a entrenar después de los 40 y no sabes por dónde empezar?',
     description:
-      'Cuéntanos un poquito sobre ti y recibe GRATIS nuestra Guía definitiva para empezar a entrenar a partir de los 40, con un entrenamiento de 30 minutos para que puedas empezar desde casa.',
+      'Responde 5 preguntas rápidas y recibe GRATIS nuestra Guía definitiva para empezar a entrenar a partir de los 40, con un entrenamiento de 30 minutos para que puedas empezar desde casa.',
     cta: 'QUIERO MI RUTINA GRATIS',
     highlights: [
       'Especial mujeres +40',
@@ -19,19 +19,6 @@ export const rutinaQuiz: QuizConfig = {
   },
 
   questions: [
-    {
-      id: 'edad',
-      title: '¿Qué edad tienes?',
-      options: [
-        { value: 'menos_40', label: 'Menos de 40' },
-        { value: '40_44', label: '40–44 años' },
-        { value: '45_49', label: '45–49 años' },
-        { value: '50_54', label: '50–54 años' },
-        { value: '55_59', label: '55–59 años' },
-        { value: '60_mas', label: '60 años o más' },
-      ],
-    },
-
     {
       id: 'objetivo',
       title: '¿Qué te gustaría conseguir principalmente con el entrenamiento?',
@@ -43,18 +30,6 @@ export const rutinaQuiz: QuizConfig = {
         { value: 'energia', label: 'Tener más energía' },
         { value: 'forma_fisica', label: 'Mejorar mi forma física' },
         { value: 'sentirme_mejor', label: 'Cuidarme y sentirme mejor' },
-      ],
-    },
-
-    {
-      id: 'entrenamientoActual',
-      title: '¿Entrenas actualmente?',
-      options: [
-        { value: 'nada', label: 'No entreno actualmente' },
-        { value: 'ocasional', label: 'Entreno de vez en cuando' },
-        { value: '1_2_dias', label: 'Entreno 1–2 días por semana' },
-        { value: '3_dias', label: 'Entreno 3 días por semana' },
-        { value: '4_mas', label: 'Entreno 4 o más días por semana' },
       ],
     },
 
@@ -110,57 +85,6 @@ export const rutinaQuiz: QuizConfig = {
     },
 
     {
-      id: 'lugar',
-      title: '¿Dónde prefieres entrenar?',
-      options: [
-        { value: 'casa', label: 'En casa' },
-        { value: 'gimnasio', label: 'En el gimnasio' },
-        { value: 'ambos', label: 'Combinar casa y gimnasio' },
-      ],
-    },
-
-    {
-      id: 'material',
-      title: '¿Qué material tienes disponible para entrenar?',
-      options: [
-        { value: 'mancuernas', label: 'Mancuernas' },
-        { value: 'bandas', label: 'Bandas elásticas' },
-        { value: 'pesas', label: 'Kettlebell / pesas' },
-        { value: 'banco', label: 'Banco o step' },
-        { value: 'otro', label: 'Otro material' },
-        { value: 'ninguno', label: 'No tengo material' },
-      ],
-    },
-
-    {
-      id: 'tiempo',
-      title: '¿Cuánto tiempo podrías dedicar a cada entrenamiento?',
-      options: [
-        { value: '15_20', label: '15–20 minutos' },
-        { value: '30', label: '30 minutos' },
-        { value: '45', label: '45 minutos' },
-        { value: '60', label: '60 minutos' },
-        { value: 'depende', label: 'Depende del día' },
-      ],
-    },
-
-    {
-      id: 'etapa',
-      title: '¿En qué etapa te encuentras actualmente?',
-      options: [
-        {
-          value: 'antes',
-          label: 'Todavía no estoy en perimenopausia',
-        },
-        { value: 'perimenopausia', label: 'Perimenopausia' },
-        { value: 'menopausia', label: 'Menopausia' },
-        { value: 'posmenopausia', label: 'Posmenopausia' },
-        { value: 'no_se', label: 'No lo sé' },
-        { value: 'no_responder', label: 'Prefiero no responder' },
-      ],
-    },
-
-    {
       id: 'tipoAyuda',
       title: '¿Qué tipo de ayuda estás buscando en este momento? 💗',
       options: [
@@ -187,7 +111,6 @@ export const rutinaQuiz: QuizConfig = {
       ],
     },
 
-    // NUEVA PREGUNTA FINAL
     {
       id: 'situacionPombalfit',
       title: '¿Cuál es tu situación actual con PombalFit? 💗',
@@ -233,25 +156,19 @@ export const rutinaQuiz: QuizConfig = {
     },
 
     upsell: {
-      title: '¿Quieres dar un paso más?',
+      title: '21 días para volver a ti ✨',
       paragraphs: [
-        'Esta rutina es un fantástico punto de partida, pero conseguir resultados requiere constancia y una estructura que puedas mantener.',
-        'En PombalFit combinamos entrenamiento, alimentación y seguimiento para ayudarte a avanzar con un plan adaptado a tu nivel y a tu día a día.',
+        'Del 21 de diciembre al 10 de enero, disfruta de 21 días de recetas, entrenamientos en vídeo y consejos totalmente gratuitos.',
+        'Encuentra el acceso al reto en nuestro canal de WhatsApp.',
+        'Reserva tu plaza con nuestra oferta exclusiva de Navidad y empieza tu plan personalizado el 11 de enero. ¡Plazas limitadas!',
       ],
 
       cta: {
-        label: 'QUIERO CONOCER POMBALFIT',
-        url: 'https://pombalfit.com',
-        openInNewTab: true,
-      },
-
-      consultCta: {
-        label: 'HABLAR CON POMBALFIT POR WHATSAPP',
-        url: `https://wa.me/34684693717?text=${encodeURIComponent(
-          'Hola PombalFit, he hecho el quiz de rutina y me gustaría recibir información.'
-        )}`,
+        label: 'QUIERO RESERVAR MI PLAZA',
+        url: 'https://pombalfit.com/planes-pombalfit/',
         openInNewTab: true,
       },
     },
   },
 }
+
